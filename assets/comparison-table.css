@@ -1,0 +1,20 @@
+.section--comparison { padding: 48px 16px; }
+.comparison__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.comparison__column { border: 1px solid var(--color-border); padding: 16px; border-radius: 8px; background: var(--color-background-1); }
+.comparison__column.is-highlight { box-shadow: 0 6px 24px rgba(0,0,0,0.08); transform: translateY(-4px); }
+.col__title { font-weight:600; }
+.col__features { margin:12px 0; }
+.col__cta { display:inline-block; margin-top:8px; }
+
+@media (max-width: 750px) {
+  /* On small screens stack as cards for readability and accessibility */
+  .comparison__columns { grid-template-columns: 1fr; }
+}
+
+/* Focus styles for keyboard users */
+.col__cta:focus-visible,
+.comparison__column:focus-within { outline: 3px solid color-mix(in srgb, var(--color-accent) 60%, transparent); outline-offset: 3px; }
+
+/* High-contrast support: rely on Dawn color variables */
+.comparison__column { background: var(--color-background-1); color: var(--color-foreground); }
+

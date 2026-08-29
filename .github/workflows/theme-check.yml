@@ -1,0 +1,26 @@
+name: Theme Check
+
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  theme-check:
+    name: Run shopify theme check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install Shopify CLI
+        run: npm i -g @shopify/cli@latest
+
+      - name: Show shopify version
+        run: shopify version
+
+      - name: Run theme check
+        run: shopify theme check

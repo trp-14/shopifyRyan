@@ -1,0 +1,26 @@
+:root {
+  /* rely on Dawn's color variables */
+}
+.section--brand-story { padding: 48px 16px; }
+.brand-story__rows { display: grid; gap: 40px; }
+.brand-story__row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; }
+.brand-story__row.is-image-left { grid-template-columns: 1fr 1fr; direction: ltr; }
+.brand-story__row.is-first { /* avoid animating or lazy-loading LCP elements */ }
+.brand-story__media img { width:100%; height:auto; display:block; }
+.brand-story__content .eyebrow { text-transform: uppercase; font-size:0.85rem; color:var(--color-accent); }
+.brand-story__content .row__title { margin:8px 0; }
+
+@media (max-width: 750px) {
+  .brand-story__row { grid-template-columns: 1fr; }
+}
+
+/* Accessibility: visible focus styles for keyboard users */
+.row__link:focus-visible,
+.brand-story__row a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  outline-offset: 3px;
+}
+
+/* Ensure eyebrow and titles have sufficient contrast when using Dawn color schemes */
+.brand-story__content .eyebrow { color: var(--color-foreground); opacity: 0.8; }
+
